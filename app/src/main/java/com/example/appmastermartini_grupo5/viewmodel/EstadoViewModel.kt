@@ -3,8 +3,8 @@ package com.example.appmastermartini_grupo5.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.appmastermartini_grupo5.data.EstadoDataStore
-import com.example.appmastermartini_grupo5.data.UsuarioRegistrado
+import com.example.appmastermartini_grupo5.data.local.EstadoDataStore
+import com.example.appmastermartini_grupo5.data.model.UsuarioRegistrado
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +29,12 @@ class EstadoViewModel(application: Application) : AndroidViewModel(application) 
         initialValue = false
     )
 
+    val textoGrande: StateFlow<Boolean> = dataStore.textoGrandeFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = false
+    )
+
     val usuarioRegistrado: StateFlow<UsuarioRegistrado> = dataStore.usuarioRegistradoFlow.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
@@ -42,7 +48,7 @@ class EstadoViewModel(application: Application) : AndroidViewModel(application) 
         viewModelScope.launch {
             val usuario = dataStore.usuarioRegistradoFlow.first()
             if (!usuario.estaRegistrado) {
-                _mensajeErrorLogin.value = "Aún no existe una cuenta registrada. Regístrate primero en la pestaña Registro."
+                _mensajeErrorLogin.value = "Aún no existe una cuenta en este teléfono. Primero registra tu negocio."
                 return@launch
             }
 
@@ -54,7 +60,7 @@ class EstadoViewModel(application: Application) : AndroidViewModel(application) 
                     dataStore.cambiarModoPro(false)
                 }
             } else {
-                _mensajeErrorLogin.value = "Correo o contraseña incorrectos. Verifica las credenciales registradas."
+                _mensajeErrorLogin.value = "Correo o contraseña incorrectos. Revisa los datos e intenta de nuevo."
             }
         }
     }
@@ -67,11 +73,23 @@ class EstadoViewModel(application: Application) : AndroidViewModel(application) 
                 return@launch
             }
             if (!usuario.esCuentaPro) {
-                _mensajeErrorLogin.value = "Esta cuenta fue registrada como Básica. Solo tiene acceso a las funciones estándar."
+                _mensajeErrorLogin.value = "Esta cuenta es Básica. El Modo Pro es solo para cuentas Pro."
                 dataStore.cambiarModoPro(false)
                 return@launch
             }
             dataStore.cambiarModoPro(nuevoEstado)
+        }
+    }
+
+    fun cambiarTextoGrande(activo: Boolean) {
+        viewModelScope.launch {
+            dataStore.cambiarTextoGrande(activo)
+        }
+    }
+
+    fun actualizarIntereses(intereses: List<String>, aceptaInvitaciones: Boolean) {
+        viewModelScope.launch {
+            dataStore.actualizarIntereses(intereses, aceptaInvitaciones)
         }
     }
 

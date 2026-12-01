@@ -1,58 +1,83 @@
 package com.example.appmastermartini_grupo5.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val ClaroColorScheme = lightColorScheme(
+    primary = VerdeMartini,
+    onPrimary = Color.White,
+    primaryContainer = VerdeClaro,
+    onPrimaryContainer = VerdeOscuro,
+    secondary = DoradoMartini,
+    onSecondary = Color.Black,
+    secondaryContainer = DoradoClaro,
+    onSecondaryContainer = DoradoOscuro,
+    tertiary = VerdeMartini,
+    onTertiary = Color.White,
+    background = FondoMartini,
+    onBackground = TextoMartini,
+    surface = Color.White,
+    onSurface = TextoMartini,
+    surfaceVariant = VerdeSuave,
+    onSurfaceVariant = TextoSecundario,
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = VerdeSuave,
+    surfaceContainerHighest = VerdeSuave,
+    outline = BordeGris,
+    error = RojoError
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val ProColorScheme = darkColorScheme(
+    primary = DoradoMartini,
+    onPrimary = Color.Black,
+    primaryContainer = DoradoOscuro,
+    onPrimaryContainer = DoradoClaro,
+    secondary = VerdeClaro,
+    onSecondary = VerdeOscuro,
+    secondaryContainer = SuperficiePro,
+    onSecondaryContainer = TextoPro,
+    tertiary = BarraPro,
+    onTertiary = DoradoMartini,
+    background = FondoPro,
+    onBackground = TextoPro,
+    surface = TarjetaPro,
+    onSurface = TextoPro,
+    surfaceVariant = SuperficiePro,
+    onSurfaceVariant = TextoGrisPro,
+    surfaceContainerLowest = FondoPro,
+    surfaceContainerLow = TarjetaPro,
+    surfaceContainer = BarraPro,
+    surfaceContainerHigh = SuperficiePro,
+    surfaceContainerHighest = SuperficiePro,
+    outline = TextoGrisPro,
+    error = RojoErrorPro
 )
 
 @Composable
 fun AppMasterMartini_Grupo5Theme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    modoPro: Boolean = false,
+    textoGrande: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colorScheme = if (modoPro) ProColorScheme else ClaroColorScheme
+    val densidad = LocalDensity.current
+    val escala = if (textoGrande) 1.3f else 1f
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    CompositionLocalProvider(
+        LocalDensity provides Density(densidad.density, densidad.fontScale * escala)
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }
