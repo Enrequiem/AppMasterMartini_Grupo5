@@ -11,6 +11,7 @@ object RetrofitInstance {
     private const val URL_MS_PRODUCTOS = "http://10.0.2.2:8081/"
     private const val URL_MS_CLIENTES = "http://10.0.2.2:8082/"
     private const val URL_TRADUCTOR = "https://translate.googleapis.com/"
+    private const val URL_TRADUCTOR_RESPALDO = "https://api.mymemory.translated.net/"
 
     private val cliente: OkHttpClient by lazy {
         OkHttpClient.Builder()
@@ -41,5 +42,9 @@ object RetrofitInstance {
 
     val traductorApi: TraductorApiService by lazy {
         crearRetrofit(URL_TRADUCTOR).create(TraductorApiService::class.java)
+    }
+
+    val traductorRespaldoApi: TraductorRespaldoApiService by lazy {
+        crearRetrofit(URL_TRADUCTOR_RESPALDO).create(TraductorRespaldoApiService::class.java)
     }
 }
