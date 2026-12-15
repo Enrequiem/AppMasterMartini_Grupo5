@@ -173,7 +173,9 @@ fun FormularioScreen(
                     etiqueta = "Correo electrónico",
                     icono = Icons.Default.Email,
                     error = uiState.errorCorreo,
-                    tipoTeclado = KeyboardType.Email
+                    textoAyuda = if (uiState.esEdicion) "El correo identifica tu cuenta y no se puede cambiar" else null,
+                    tipoTeclado = KeyboardType.Email,
+                    habilitado = !uiState.esEdicion
                 )
                 CampoTexto(
                     valor = uiState.telefono,

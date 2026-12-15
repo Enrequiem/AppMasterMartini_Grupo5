@@ -79,7 +79,7 @@ fun DatosServidorCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Guardadas en Master Martini (ms-clientes)",
+                        text = "Guardadas en el servidor Master Martini (ms-clientes, base H2)",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

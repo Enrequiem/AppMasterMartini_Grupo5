@@ -63,7 +63,11 @@ class ClienteViewModel(
         }
     }
 
-    fun actualizarIntereses(intereses: List<String>, aceptaInvitaciones: Boolean) {
+    fun actualizarIntereses(
+        intereses: List<String>,
+        aceptaInvitaciones: Boolean,
+        onExito: () -> Unit = {}
+    ) {
         val actual = _uiState.value.cliente ?: return
         viewModelScope.launch {
             _uiState.update { it.copy(guardando = true, error = null, mensaje = null) }
@@ -74,6 +78,7 @@ class ClienteViewModel(
                 _uiState.update {
                     it.copy(guardando = false, cliente = actualizado, mensaje = "Preferencias actualizadas")
                 }
+                onExito()
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(guardando = false, error = "No se pudieron actualizar tus preferencias.")

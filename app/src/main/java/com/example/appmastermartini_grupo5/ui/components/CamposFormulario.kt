@@ -51,7 +51,8 @@ fun CampoTexto(
     textoAyuda: String? = null,
     tipoTeclado: KeyboardType = KeyboardType.Text,
     esPassword: Boolean = false,
-    lineasMinimas: Int = 1
+    lineasMinimas: Int = 1,
+    habilitado: Boolean = true
 ) {
     var mostrarPassword by remember { mutableStateOf(false) }
     val esValido = valor.isNotBlank() && error == null
@@ -59,6 +60,7 @@ fun CampoTexto(
     OutlinedTextField(
         value = valor,
         onValueChange = onValorChange,
+        enabled = habilitado,
         label = { Text(etiqueta) },
         leadingIcon = { Icon(imageVector = icono, contentDescription = null) },
         trailingIcon = {

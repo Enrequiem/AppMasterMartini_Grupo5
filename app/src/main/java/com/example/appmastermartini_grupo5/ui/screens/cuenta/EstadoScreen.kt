@@ -145,8 +145,9 @@ fun EstadoScreen(
                 onReintentar = { clienteViewModel.cargarPerfil(usuario.correo) },
                 onEnviarDatos = { clienteViewModel.enviarDatos(usuario) },
                 onGuardarPreferencias = { intereses, invitaciones ->
-                    clienteViewModel.actualizarIntereses(intereses, invitaciones)
-                    viewModel.actualizarIntereses(intereses, invitaciones)
+                    clienteViewModel.actualizarIntereses(intereses, invitaciones) {
+                        viewModel.actualizarIntereses(intereses, invitaciones)
+                    }
                 },
                 onCerrarMensaje = { clienteViewModel.limpiarMensaje() }
             )
